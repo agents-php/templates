@@ -26,7 +26,7 @@ class TemplateManager
 		$templatePath = $this->getTemplatePath($templateName);
 
 		if ($templatePath === null || !is_dir($templatePath)) {
-			throw new LogicalException(sprintf('Template "%s" not found. Use format: vendor/library/template', $templateName));
+			throw new LogicalException(sprintf('Template "%s" not found. Use format: vendor/path/to/template', $templateName));
 		}
 
 		$configFile = $templatePath . '/template.json';
@@ -104,20 +104,18 @@ class TemplateManager
 	}
 
 	/**
-	 * Parse template name in format: vendor/library/template
-	 * Returns path: {vendorDir}/{vendor}/{library}/templates/{template}
+	 * Parse template name in format: vendor/path/to/template
+	 * Returns path: {vendorDir}/{templateName}
 	 */
 	private function getTemplatePath(string $templateName): ?string
 	{
 		$parts = explode('/', $templateName);
 
-		if (count($parts) !== 3) {
+		if (count($parts) < 2) {
 			return null;
 		}
 
-		[$vendor, $library, $template] = $parts;
-
-		return $this->vendorDir . '/' . $vendor . '/' . $library . '/templates/' . $template;
+		return $this->vendorDir . '/' . $templateName;
 	}
 
 }

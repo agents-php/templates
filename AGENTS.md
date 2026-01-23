@@ -42,3 +42,7 @@ make tests
 # Generate code coverage
 make coverage
 ```
+
+## Codestyle
+
+- **Import classes**: Always use `use` statements at the top of the file instead of fully qualified class names (e.g., `use SplFileInfo;` instead of `\SplFileInfo`)

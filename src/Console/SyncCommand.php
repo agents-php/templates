@@ -32,7 +32,7 @@ final class SyncCommand extends BaseCommand
 				'template',
 				't',
 				InputOption::VALUE_REQUIRED,
-				'Template name to sync (e.g., vendor/library/template)'
+				'Template name to sync (e.g., vendor/path/to/template)'
 			)
 			->addOption(
 				'override',
@@ -58,7 +58,7 @@ final class SyncCommand extends BaseCommand
 		$targetDir = $input->getOption('target');
 
 		if ($templateName === null || $templateName === '') {
-			$output->writeln('<error>[agents/templates] Template name is required. Use format: vendor/library/template</error>');
+			$output->writeln('<error>[agents/templates] Template name is required. Use format: vendor/path/to/template</error>');
 
 			return self::FAILURE;
 		}
@@ -66,7 +66,7 @@ final class SyncCommand extends BaseCommand
 		$output->writeln(sprintf('<info>[agents/templates] Syncing template "%s" to %s...</info>', $templateName, $targetDir));
 
 		if (!$this->templateManager->validateTemplate($templateName)) {
-			$output->writeln(sprintf('<error>[agents/templates] Template "%s" not found! Use format: vendor/library/template</error>', $templateName));
+			$output->writeln(sprintf('<error>[agents/templates] Template "%s" not found! Use format: vendor/path/to/template</error>', $templateName));
 
 			return self::FAILURE;
 		}

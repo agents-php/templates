@@ -3,6 +3,10 @@
 namespace Agents\Templates\Console;
 
 use Composer\Command\BaseCommand;
+use FilesystemIterator;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+use SplFileInfo;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -56,20 +60,28 @@ final class ListCommand extends BaseCommand
 			return $templates;
 		}
 
-		// Scan vendor/{vendor}/{package}/templates/
-		$globResult = glob($vendorDir . '/*/*/templates/*', GLOB_ONLYDIR);
-		foreach ($globResult !== false ? $globResult : [] as $templateDir) {
-			$parts = explode('/', $templateDir);
-			$template = array_pop($parts);
-			$package = array_pop($parts);
-			array_pop($parts); // templates
-			$vendor = array_pop($parts);
+		// Scan for template.json files at any depth under vendor packages
+		$iterator = new RecursiveIteratorIterator(
+			new RecursiveDirectoryIterator($vendorDir, FilesystemIterator::SKIP_DOTS),
+			RecursiveIteratorIterator::LEAVES_ONLY
+		);
 
-			$configFile = $templateDir . '/template.json';
-			if (file_exists($configFile)) {
-				$templates[] = sprintf('%s/%s/%s', $vendor, $package, $template);
+		foreach ($iterator as $file) {
+			/** @var SplFileInfo $file */
+			if ($file->getFilename() !== 'template.json') {
+				continue;
+			}
+
+			$templateDir = dirname($file->getPathname());
+			$relativePath = substr($templateDir, strlen($vendorDir) + 1);
+
+			// Ensure we have at least vendor/package structure
+			if (substr_count($relativePath, '/') >= 1) {
+				$templates[] = $relativePath;
 			}
 		}
+
+		sort($templates);
 
 		return $templates;
 	}
