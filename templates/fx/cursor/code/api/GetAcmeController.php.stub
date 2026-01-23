@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Api\Acme\Get;
+
+use App\Api\ApiController;
+use App\Domain\Acme\DTO\AcmeDto;
+use App\Domain\Acme\Query\Acme\GetAcmeCommand;
+use Moderntv\Api\Request\RequestFactory;
+use Moderntv\Messenger\Bus\QueryBus;
+use Psr\Http\Message\ServerRequestInterface;
+
+final class GetAcmeController extends ApiController
+{
+
+    public function __construct(
+        private readonly RequestFactory $requestFactory,
+        private readonly QueryBus $queryBus,
+    )
+    {
+    }
+
+    public function __invoke(ServerRequestInterface $serverRequest): GetAcmeResponse
+    {
+        $request = $this->requestFactory->createRequest($serverRequest, GetAcmeRequest::class);
+
+        $acme = $this->queryBus->typedQuery(
+            new GetAcmeCommand(
+                id: $request->params['id'],
+            ),
+            AcmeDto::class
+        );
+
+        return GetAcmeResponse::of($acme);
+    }
+
+}

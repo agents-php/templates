@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+use Moderntv\Doctrine\Repository\AbstractRepository;
+
+/**
+ * @extends AbstractRepository<Acme>
+ */
+class AcmeRepository extends AbstractRepository
+{
+    public function __construct(
+        EntityManagerInterface $em
+    ) {
+        parent::__construct($em->getRepository(Acme::class));
+    }
+}

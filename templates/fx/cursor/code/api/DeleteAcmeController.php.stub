@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Api\Acme\Delete;
+
+use App\Api\ApiController;
+use App\Domain\Acme\Command\Delete\DeleteAcmeCommand;
+use Moderntv\Api\Request\RequestFactory;
+use Moderntv\Messenger\Bus\CommandBus;
+use Psr\Http\Message\ServerRequestInterface;
+
+final class DeleteAcmeController extends ApiController
+{
+
+    public function __construct(
+        private readonly RequestFactory $requestFactory,
+        private readonly CommandBus $commandBus,
+    )
+    {
+    }
+
+    public function __invoke(ServerRequestInterface $serverRequest): DeleteAcmeResponse
+    {
+        $request = $this->requestFactory->createRequest($serverRequest, DeleteAcmeRequest::class);
+
+        $this->commandBus->handle(
+            new DeleteAcmeCommand(
+                id: $request->params['id'],
+            )
+        );
+
+        return DeleteAcmeResponse::of();
+    }
+
+}

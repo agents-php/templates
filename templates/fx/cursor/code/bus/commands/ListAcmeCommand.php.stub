@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types = 1);
+
+use Nettrine\Extra\Data\QueryFilter;
+use Moderntv\Messenger\Command\BaseCommand;
+
+/**
+ * @extends BaseCommand<ListAcmeResult>
+ */
+class ListAcmeCommand extends BaseCommand
+{
+
+    public function __construct(
+        public readonly QueryFilter $filter
+    )
+    {
+    }
+
+}

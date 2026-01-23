@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "name": "demo",
+  "files": {
+    "agents": {
+      "input": "%cwd%/AGENTS.md.stub",
+      "output": "AGENTS.md"
+    }
+  }
+}

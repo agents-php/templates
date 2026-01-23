@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "name": "fx",
+  "files": {
+    "agents": {
+      "input": "%cwd%/agents/agents.md.stub",
+      "output": "AGENTS.md"
+    },
+    "claude": {
+      "input": "%cwd%/claude/claude.md.stub",
+      "output": "CLAUDE.md"
+    },
+    "claude-settings": {
+      "input": "%cwd%/claude/settings.local.json.stub",
+      "output": ".claude/settings.local.json"
+    },
+    "claude-commands-git": {
+      "input": "%cwd%/claude/commands/git.md.stub",
+      "output": ".claude/commands/git.md"
+    },
+    "claude-commands-qa": {
+      "input": "%cwd%/claude/commands/qa.md.stub",
+      "output": ".claude/commands/qa.md"
+    },
+    "claude-commands-qa-codesniffer": {
+      "input": "%cwd%/claude/commands/qa-codesniffer.md.stub",
+      "output": ".claude/commands/qa-codesniffer.md"
+    },
+    "claude-commands-qa-phpstan": {
+      "input": "%cwd%/claude/commands/qa-phpstan.md.stub",
+      "output": ".claude/commands/qa-phpstan.md"
+    },
+    "claude-commands-qa-phpunit": {
+      "input": "%cwd%/claude/commands/qa-phpunit.md.stub",
+      "output": ".claude/commands/qa-phpunit.md"
+    },
+    "cursor-rules-api-tests": {
+      "input": "%cwd%/cursor/rules/api-tests.mdc.stub",
+      "output": ".cursor/rules/api-tests.mdc"
+    },
+    "cursor-rules-api": {
+      "input": "%cwd%/cursor/rules/api.mdc.stub",
+      "output": ".cursor/rules/api.mdc"
+    },
+    "cursor-rules-app": {
+      "input": "%cwd%/cursor/rules/app.mdc.stub",
+      "output": ".cursor/rules/app.mdc"
+    },
+    "cursor-rules-bus": {
+      "input": "%cwd%/cursor/rules/bus.mdc.stub",
+      "output": ".cursor/rules/bus.mdc"
+    },
+    "cursor-rules-codestyle": {
+      "input": "%cwd%/cursor/rules/codestyle.mdc.stub",
+      "output": ".cursor/rules/codestyle.mdc"
+    },
+    "cursor-rules-date": {
+      "input": "%cwd%/cursor/rules/date.mdc.stub",
+      "output": ".cursor/rules/date.mdc"
+    },
+    "cursor-rules-docs": {
+      "input": "%cwd%/cursor/rules/docs.mdc.stub",
+      "output": ".cursor/rules/docs.mdc"
+    },
+    "cursor-rules-doctrine": {
+      "input": "%cwd%/cursor/rules/doctrine.mdc.stub",
+      "output": ".cursor/rules/doctrine.mdc"
+    },
+    "cursor-rules-domain-structure": {
+      "input": "%cwd%/cursor/rules/domain-structure.mdc.stub",
+      "output": ".cursor/rules/domain-structure.mdc"
+    },
+    "cursor-rules-dto": {
+      "input": "%cwd%/cursor/rules/dto.mdc.stub",
+      "output": ".cursor/rules/dto.mdc"
+    },
+    "cursor-rules-engineer": {
+      "input": "%cwd%/cursor/rules/engineer.mdc.stub",
+      "output": ".cursor/rules/engineer.mdc"
+    },
+    "cursor-rules-events": {
+      "input": "%cwd%/cursor/rules/events.mdc.stub",
+      "output": ".cursor/rules/events.mdc"
+    },
+    "cursor-rules-exceptions": {
+      "input": "%cwd%/cursor/rules/exceptions.mdc.stub",
+      "output": ".cursor/rules/exceptions.mdc"
+    },
+    "cursor-rules-php": {
+      "input": "%cwd%/cursor/rules/php.mdc.stub",
+      "output": ".cursor/rules/php.mdc"
+    },
+    "cursor-rules-services": {
+      "input": "%cwd%/cursor/rules/services.mdc.stub",
+      "output": ".cursor/rules/services.mdc"
+    },
+    "cursor-rules-testing": {
+      "input": "%cwd%/cursor/rules/testing.mdc.stub",
+      "output": ".cursor/rules/testing.mdc"
+    },
+    "cursor-rules-uuid": {
+      "input": "%cwd%/cursor/rules/uuid.mdc.stub",
+      "output": ".cursor/rules/uuid.mdc"
+    },
+    "cursor-code-php": {
+      "input": "%cwd%/cursor/code/php/code.php.stub",
+      "output": ".cursor/code/php/code.php"
+    },
+    "cursor-code-api-config-framex": {
+      "input": "%cwd%/cursor/code/api/config-framex.neon.stub",
+      "output": ".cursor/code/api/config-framex.neon"
+    },
+    "cursor-code-api-config-services": {
+      "input": "%cwd%/cursor/code/api/config-services.neon.stub",
+      "output": ".cursor/code/api/config-services.neon"
+    },
+    "cursor-code-api-create-controller": {
+      "input": "%cwd%/cursor/code/api/CreateAcmeController.php.stub",
+      "output": ".cursor/code/api/CreateAcmeController.php"
+    },
+    "cursor-code-api-create-request": {
+      "input": "%cwd%/cursor/code/api/CreateAcmeRequest.php.stub",
+      "output": ".cursor/code/api/CreateAcmeRequest.php"
+    },
+    "cursor-code-api-create-request-body": {
+      "input": "%cwd%/cursor/code/api/CreateAcmeRequestBody.php.stub",
+      "output": ".cursor/code/api/CreateAcmeRequestBody.php"
+    },
+    "cursor-code-api-create-response": {
+      "input": "%cwd%/cursor/code/api/CreateAcmeResponse.php.stub",
+      "output": ".cursor/code/api/CreateAcmeResponse.php"
+    },
+    "cursor-code-api-delete-controller": {
+      "input": "%cwd%/cursor/code/api/DeleteAcmeController.php.stub",
+      "output": ".cursor/code/api/DeleteAcmeController.php"
+    },
+    "cursor-code-api-delete-request": {
+      "input": "%cwd%/cursor/code/api/DeleteAcmeRequest.php.stub",
+      "output": ".cursor/code/api/DeleteAcmeRequest.php"
+    },
+    "cursor-code-api-delete-response": {
+      "input": "%cwd%/cursor/code/api/DeleteAcmeResponse.php.stub",
+      "output": ".cursor/code/api/DeleteAcmeResponse.php"
+    },
+    "cursor-code-api-get-controller": {
+      "input": "%cwd%/cursor/code/api/GetAcmeController.php.stub",
+      "output": ".cursor/code/api/GetAcmeController.php"
+    },
+    "cursor-code-api-get-request": {
+      "input": "%cwd%/cursor/code/api/GetAcmeRequest.php.stub",
+      "output": ".cursor/code/api/GetAcmeRequest.php"
+    },
+    "cursor-code-api-get-response": {
+      "input": "%cwd%/cursor/code/api/GetAcmeResponse.php.stub",
+      "output": ".cursor/code/api/GetAcmeResponse.php"
+    },
+    "cursor-code-api-list-controller": {
+      "input": "%cwd%/cursor/code/api/ListAcmeController.php.stub",
+      "output": ".cursor/code/api/ListAcmeController.php"
+    },
+    "cursor-code-api-list-request": {
+      "input": "%cwd%/cursor/code/api/ListAcmeRequest.php.stub",
+      "output": ".cursor/code/api/ListAcmeRequest.php"
+    },
+    "cursor-code-api-list-response": {
+      "input": "%cwd%/cursor/code/api/ListAcmeResponse.php.stub",
+      "output": ".cursor/code/api/ListAcmeResponse.php"
+    },
+    "cursor-code-api-update-controller": {
+      "input": "%cwd%/cursor/code/api/UpdateAcmeController.php.stub",
+      "output": ".cursor/code/api/UpdateAcmeController.php"
+    },
+    "cursor-code-api-update-request": {
+      "input": "%cwd%/cursor/code/api/UpdateAcmeRequest.php.stub",
+      "output": ".cursor/code/api/UpdateAcmeRequest.php"
+    },
+    "cursor-code-api-update-request-body": {
+      "input": "%cwd%/cursor/code/api/UpdateAcmeRequestBody.php.stub",
+      "output": ".cursor/code/api/UpdateAcmeRequestBody.php"
+    },
+    "cursor-code-api-update-response": {
+      "input": "%cwd%/cursor/code/api/UpdateAcmeResponse.php.stub",
+      "output": ".cursor/code/api/UpdateAcmeResponse.php"
+    },
+    "cursor-code-api-tests-create": {
+      "input": "%cwd%/cursor/code/api-tests/AcmeTest.create.php.stub",
+      "output": ".cursor/code/api-tests/AcmeTest.create.php"
+    },
+    "cursor-code-api-tests-delete": {
+      "input": "%cwd%/cursor/code/api-tests/AcmeTest.delete.php.stub",
+      "output": ".cursor/code/api-tests/AcmeTest.delete.php"
+    },
+    "cursor-code-api-tests-get": {
+      "input": "%cwd%/cursor/code/api-tests/AcmeTest.get.php.stub",
+      "output": ".cursor/code/api-tests/AcmeTest.get.php"
+    },
+    "cursor-code-api-tests-list": {
+      "input": "%cwd%/cursor/code/api-tests/AcmeTest.list.php.stub",
+      "output": ".cursor/code/api-tests/AcmeTest.list.php"
+    },
+    "cursor-code-api-tests-setup": {
+      "input": "%cwd%/cursor/code/api-tests/AcmeTest.setup.php.stub",
+      "output": ".cursor/code/api-tests/AcmeTest.setup.php"
+    },
+    "cursor-code-api-tests-update": {
+      "input": "%cwd%/cursor/code/api-tests/AcmeTest.update.php.stub",
+      "output": ".cursor/code/api-tests/AcmeTest.update.php"
+    },
+    "cursor-code-bus-commands-create": {
+      "input": "%cwd%/cursor/code/bus/commands/CreateAcmeCommand.php.stub",
+      "output": ".cursor/code/bus/commands/CreateAcmeCommand.php"
+    },
+    "cursor-code-bus-commands-delete": {
+      "input": "%cwd%/cursor/code/bus/commands/DeleteAcmeCommand.php.stub",
+      "output": ".cursor/code/bus/commands/DeleteAcmeCommand.php"
+    },
+    "cursor-code-bus-commands-get": {
+      "input": "%cwd%/cursor/code/bus/commands/GetAcmeCommand.php.stub",
+      "output": ".cursor/code/bus/commands/GetAcmeCommand.php"
+    },
+    "cursor-code-bus-commands-list": {
+      "input": "%cwd%/cursor/code/bus/commands/ListAcmeCommand.php.stub",
+      "output": ".cursor/code/bus/commands/ListAcmeCommand.php"
+    },
+    "cursor-code-bus-commands-update": {
+      "input": "%cwd%/cursor/code/bus/commands/UpdateAcmeCommand.php.stub",
+      "output": ".cursor/code/bus/commands/UpdateAcmeCommand.php"
+    },
+    "cursor-code-bus-config-messenger": {
+      "input": "%cwd%/cursor/code/bus/config/config-messenger.neon.stub",
+      "output": ".cursor/code/bus/config/config-messenger.neon"
+    },
+    "cursor-code-bus-config-services": {
+      "input": "%cwd%/cursor/code/bus/config/config-services.neon.stub",
+      "output": ".cursor/code/bus/config/config-services.neon"
+    },
+    "cursor-code-bus-dtos-acme": {
+      "input": "%cwd%/cursor/code/bus/dtos/AcmeDto.php.stub",
+      "output": ".cursor/code/bus/dtos/AcmeDto.php"
+    },
+    "cursor-code-bus-dtos-acme-row": {
+      "input": "%cwd%/cursor/code/bus/dtos/AcmeRowDto.php.stub",
+      "output": ".cursor/code/bus/dtos/AcmeRowDto.php"
+    },
+    "cursor-code-bus-handlers-create": {
+      "input": "%cwd%/cursor/code/bus/handlers/CreateAcmeHandler.php.stub",
+      "output": ".cursor/code/bus/handlers/CreateAcmeHandler.php"
+    },
+    "cursor-code-bus-handlers-delete": {
+      "input": "%cwd%/cursor/code/bus/handlers/DeleteAcmeHandler.php.stub",
+      "output": ".cursor/code/bus/handlers/DeleteAcmeHandler.php"
+    },
+    "cursor-code-bus-handlers-get": {
+      "input": "%cwd%/cursor/code/bus/handlers/GetAcmeHandler.php.stub",
+      "output": ".cursor/code/bus/handlers/GetAcmeHandler.php"
+    },
+    "cursor-code-bus-handlers-list": {
+      "input": "%cwd%/cursor/code/bus/handlers/ListAcmeHandler.php.stub",
+      "output": ".cursor/code/bus/handlers/ListAcmeHandler.php"
+    },
+    "cursor-code-bus-handlers-update": {
+      "input": "%cwd%/cursor/code/bus/handlers/UpdateAcmeHandler.php.stub",
+      "output": ".cursor/code/bus/handlers/UpdateAcmeHandler.php"
+    },
+    "cursor-code-bus-result-list": {
+      "input": "%cwd%/cursor/code/bus/result/ListAcmeResult.php.stub",
+      "output": ".cursor/code/bus/result/ListAcmeResult.php"
+    },
+    "cursor-code-doctrine-acme": {
+      "input": "%cwd%/cursor/code/doctrine/Acme.php.stub",
+      "output": ".cursor/code/doctrine/Acme.php"
+    },
+    "cursor-code-doctrine-repository": {
+      "input": "%cwd%/cursor/code/doctrine/AcmeRepository.php.stub",
+      "output": ".cursor/code/doctrine/AcmeRepository.php"
+    },
+    "cursor-code-events-created": {
+      "input": "%cwd%/cursor/code/events/AcmeCreatedEvent.php.stub",
+      "output": ".cursor/code/events/AcmeCreatedEvent.php"
+    },
+    "cursor-code-events-deleted": {
+      "input": "%cwd%/cursor/code/events/AcmeDeletedEvent.php.stub",
+      "output": ".cursor/code/events/AcmeDeletedEvent.php"
+    },
+    "cursor-code-events-updated": {
+      "input": "%cwd%/cursor/code/events/AcmeUpdatedEvent.php.stub",
+      "output": ".cursor/code/events/AcmeUpdatedEvent.php"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+<?php
+
+declare(strict_types = 1);
+
+use Nettrine\Extra\Data\QueryHelpers;
+use Carbon\Carbon;
+use Doctrine\ORM\EntityManagerInterface;
+use Moderntv\Utils\Caster;
+use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+
+#[AsMessageHandler]
+class ListAcmeHandler
+{
+    public function __construct(
+        private EntityManagerInterface $em
+    ) {
+    }
+
+    public function __invoke(ListAcmeCommand $command): ListAcmeResult
+    {
+        $filter = $command->filter;
+
+        $qb = $this->em->getConnection()
+            ->createQueryBuilder()
+            ->select('a.*')
+            ->from('acme', 'a');
+
+        // Filtering
+        if ($filter->hasCriterion('start')) {
+            $qb->andWhere('a.start >= :timeStart')
+                ->setParameter(
+                    'timeStart',
+                    Caster::ensureString(Carbon::parse($filter->pullCriterion('timeStart'))->setTimezone('UTC')->toDateTimeString())
+                );
+        }
+
+        if ($filter->hasCriterion('project')) {
+            $qb->andWhere('a.project = :project')->setParameter('project', $filter->pullCriterion('project'));
+        }
+
+        // Ordering
+        if ($filter->getOrders() === []) {
+            // Add default order.
+            $qb->addOrderBy('a.time_start');
+        } else {
+            // Non-default order.
+            if ($filter->hasOrder('timeStart')) {
+                $qb->addOrderBy('a.time_start', (string) $filter->pullOrder('timeStart'));
+            }
+
+            if ($filter->hasOrder('timeStop')) {
+                $qb->addOrderBy('a.time_stop', (string) $filter->pullOrder('timeStop'));
+            }
+        }
+
+        // General filters & orders & pagination
+        QueryHelpers::applyCriteria($qb, $filter, alias: 'ee');
+        QueryHelpers::applyOrders($qb, $filter, alias: 'ee');
+        QueryHelpers::applyLimits($qb, $filter);
+
+        // Calculate count
+        $count = QueryHelpers::count($this->em, $qb);
+
+        // Fetch results
+        $result = $qb->executeQuery()->fetchAllAssociative();
+
+        return new ListAcmeResult(
+            entities: array_map(static fn (array $row) => AcmeRowDto::fromRow($row), $result),
+            count: $count,
+            limit: $filter->getLimit(),
+            page: (($filter->getPage() ?? 0) - 1) * ($filter->getLimit() ?? 0),
+        );
+    }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "agents/templates",
+  "description": "AgentsPHP templates",
+  "type": "composer-plugin",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.2",
+    "composer-plugin-api": "^2.0"
+  },
+  "require-dev": {
+    "composer/composer": "^2.0",
+    "symfony/console": "^7.3.2 || ^8.0.3",
+    "contributte/tester": "~0.5.0",
+    "contributte/qa": "~0.5.0",
+    "contributte/phpstan": "~0.4.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Agents\\Templates\\": "src"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests"
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "extra": {
+    "class": "Agents\\Templates\\TemplatesPlugin",
+    "branch-alias": {
+      "dev-master": "0.1.x-dev"
+    }
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  }
+}

@@ -1,0 +1,8 @@
+contributte.messenger:
+    routing:
+        # Acme
+        App\Domain\Acme\CreateAcmeCommand: [sync]
+        App\Domain\Acme\UpdateAcmeCommand: [sync]
+        App\Domain\Acme\GetAcmeCommand: [sync]
+        App\Domain\Acme\ListAcmeCommand: [sync]
+        App\Domain\Acme\DeleteAcmeCommand: [sync]

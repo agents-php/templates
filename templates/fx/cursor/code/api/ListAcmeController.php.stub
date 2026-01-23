@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Api\Acme\List;
+
+use App\Api\ApiController;
+use App\Domain\Acme\Query\Acme\ListAcmeCommand;
+use App\Domain\Acme\Query\Acme\ListAcmeResult;
+use Moderntv\Api\Request\RequestFactory;
+use Moderntv\Messenger\Bus\QueryBus;
+use Nettrine\Extra\Data\QueryFilter;
+use Psr\Http\Message\ServerRequestInterface;
+
+final class ListAcmeController extends ApiController
+{
+
+    public function __construct(
+        private readonly QueryBus $queryBus,
+        private readonly RequestFactory $requestFactory,
+    )
+    {
+    }
+
+    public function __invoke(ServerRequestInterface $serverRequest): ListAcmeResponse
+    {
+        $request = $this->requestFactory->createRequest($serverRequest, ListAcmeRequest::class);
+
+        $acmes = $this->queryBus->typedQuery(
+            new ListAcmeCommand(
+                filter: QueryFilter::from($request->query->toArray())
+            ),
+            ListAcmeResult::class
+        );
+
+        return ListAcmeResponse::of($acmes);
+    }
+
+}

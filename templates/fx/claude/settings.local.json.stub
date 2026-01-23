@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Bash(mkdir:*)",
+      "Bash(make:*)",
+      "Bash(curl:*)",
+      "Bash(cat:*)",
+      "Bash(composer:*)",
+      "Bash(git:*)",
+    ],
+    "deny": [],
+    "defaultMode": "acceptEdits"
+  }
+}

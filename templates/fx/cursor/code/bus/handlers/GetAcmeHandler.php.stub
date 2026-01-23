@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types = 1);
+
+use App\Domain\Acme\DTO\AcmeDto;
+use Moderntv\Doctrine\Exception\Runtime\EntityNotFoundException;
+use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+
+#[AsMessageHandler]
+class GetAcmeHandler
+{
+    public function __construct(
+        private AcmeRepository $acmeRepository
+    ) {
+    }
+
+    public function __invoke(GetAcmeCommand $command): AcmeDto
+    {
+        $acme = $this->acmeRepository->findOne($command->id);
+
+        if ($acme === null) {
+            throw EntityNotFoundException::notFoundById(Acme::class, $command->id);
+        }
+
+        return AcmeDto::fromEntity($acme);
+    }
+}

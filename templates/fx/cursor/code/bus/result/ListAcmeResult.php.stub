@@ -1,0 +1,13 @@
+<?php
+
+declare(strict_types = 1);
+
+use App\Model\Bus\EntityListResult;
+
+/**
+ * @extends EntityListResult<AcmeRowDto>
+ */
+final class ListAcmeResult extends EntityListResult
+{
+
+}

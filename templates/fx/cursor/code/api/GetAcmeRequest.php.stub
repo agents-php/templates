@@ -1,0 +1,34 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Api\Acme\Get;
+
+use Moderntv\Api\Request\SchemaInterface;
+use Nette\Schema\Expect;
+
+final class GetAcmeRequest implements SchemaInterface
+{
+
+    /**
+     * @param array{id: string} $params
+     */
+    public function __construct(
+        public readonly array $params,
+    )
+    {
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public static function schema(): array
+    {
+        return [
+            'params' => Expect::structure([
+                'id' => Expect::string()->required(),
+            ])->castTo('array'),
+        ];
+    }
+
+}

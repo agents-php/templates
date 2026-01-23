@@ -1,0 +1,42 @@
+<?php
+
+declare(strict_types = 1);
+
+use Doctrine\ORM\EntityManagerInterface;
+use Moderntv\Doctrine\Exception\Runtime\EntityNotFoundException;
+use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+
+#[AsMessageHandler]
+class UpdateAcmeHandler
+{
+    public function __construct(
+        private readonly EntityManagerInterface $em,
+        private readonly EventDispatcherInterface $ed,
+    ) {
+    }
+
+    public function __invoke(UpdateAcmeCommand $command): Acme
+    {
+        $acme = $this->em->getRepository(Acme::class)->findOneBy(['id' => $command->id]);
+
+        if ($acme === null) {
+            throw EntityNotFoundException::notFoundById(Acme::class, $command->id);
+        }
+
+        if ($command->name !== null) {
+            $acme->name = $command->name;
+        }
+
+        if ($command->description !== null) {
+            $acme->description = $command->description;
+        }
+
+        $this->em->persist($acme);
+        $this->em->flush();
+
+        $this->ed->dispatch(new AcmeUpdatedEvent($acme));
+
+        return $acme;
+    }
+}

@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Api\Acme\Update;
+
+use App\Api\ApiController;
+use App\Domain\Acme\Command\Update\UpdateAcmeCommand;
+use App\Domain\Acme\DTO\AcmeDto;
+use Moderntv\Api\Request\RequestFactory;
+use Moderntv\Messenger\Bus\CommandBus;
+use Psr\Http\Message\ServerRequestInterface;
+
+final class UpdateAcmeController extends ApiController
+{
+
+    public function __construct(
+        private readonly RequestFactory $requestFactory,
+        private readonly CommandBus $commandBus,
+    )
+    {
+    }
+
+    public function __invoke(ServerRequestInterface $serverRequest): UpdateAcmeResponse
+    {
+        $request = $this->requestFactory->createRequest($serverRequest, UpdateAcmeRequest::class);
+
+        $acme = $this->commandBus->typedHandle(
+            new UpdateAcmeCommand(
+                id: $request->params['id'],
+                name: $request->body->name,
+                description: $request->body->description,
+            ),
+            AcmeDto::class
+        );
+
+        return UpdateAcmeResponse::of($acme);
+    }
+
+}

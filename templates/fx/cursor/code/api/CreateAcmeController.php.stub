@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Api\Acme\Create;
+
+use App\Api\ApiController;
+use App\Domain\Acme\Command\Create\CreateAcmeCommand;
+use App\Domain\Acme\DTO\AcmeDto;
+use Moderntv\Api\Request\RequestFactory;
+use Moderntv\Messenger\Bus\CommandBus;
+use Psr\Http\Message\ServerRequestInterface;
+
+final class CreateAcmeController extends ApiController
+{
+
+    public function __construct(
+        private readonly RequestFactory $requestFactory,
+        private readonly CommandBus $commandBus,
+    )
+    {
+    }
+
+    public function __invoke(ServerRequestInterface $serverRequest): CreateAcmeResponse
+    {
+        $request = $this->requestFactory->createRequest($serverRequest, CreateAcmeRequest::class);
+
+        $acme = $this->commandBus->typedHandle(
+            new CreateAcmeCommand(
+                name: $request->body->name,
+                description: $request->body->description,
+            ),
+            AcmeDto::class
+        );
+
+        return CreateAcmeResponse::of($acme);
+    }
+
+}

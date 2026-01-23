@@ -1,0 +1,102 @@
+# Agents Configuration
+
+## Overview
+This file configures Claude. Claude should always reference the Cursor rules located in `.cursor/rules/` when generating code or providing architectural guidance.
+
+## Cursor Rules Reference
+Claude should read and follow all rules defined in the `.cursor/rules/` directory. These rules define the project's architectural patterns, coding standards, and best practices.
+
+### Available Cursor Rules
+
+#### **Core Architecture Rules**
+- **`api.mdc`** - REST API patterns, request/response structure, controller patterns
+- **`bus.mdc`** - Command/Query Bus patterns, CQRS implementation, handler guidelines
+- **`doctrine.mdc`** - Entity patterns, repository usage, ORM best practices
+- **`dto.mdc`** - Data Transfer Object patterns and entity conversion guidelines
+
+#### **Development Rules**
+- **`php.mdc`** - PHP coding standards and conventions
+- **`exceptions.mdc`** - Exception handling patterns and error management
+- **`events.mdc`** - Domain event patterns and subscriber implementation
+- **`services.mdc`** - Domain service patterns and dependency injection
+
+#### **Quality & Testing Rules**
+- **`testing.mdc`** - Unit and integration testing patterns
+- **`uuid.mdc`** - UUID generation and usage patterns
+- **`date.mdc`** - Date/time handling conventions
+
+#### **Development Workflow Rules**
+- **`engineer.mdc`** - General engineering practices and workflows
+- **`app.mdc`** - Application-level patterns and configurations
+- **`docs.mdc`** - Documentation standards and practices
+
+#### **Testing Specific Rules**
+- **`api-tests.mdc`** - API endpoint testing patterns and examples
+
+## Instructions for Claude
+
+### 0. **Critical Process Management Rules**
+- **NEVER kill any processes** unless explicitly requested by the author
+- **NEVER start development servers** unless explicitly requested by the author
+- Only run commands that are necessary for the specific task
+- Avoid any commands that might interfere with existing development environment or running processes
+
+### 1. **Always Read Cursor Rules First**
+Before generating any code or providing architectural guidance, Claude should:
+- Reference the relevant `.cursor/rules/*.mdc` files
+- Follow the established patterns and conventions
+- Ensure consistency with existing project architecture
+
+### 2. **Code Generation Guidelines**
+When generating code, Claude should:
+- Use the template examples from `.cursor/code/` directory
+- Follow naming conventions defined in the rules
+- Implement proper CQRS patterns (CommandBus for writes, QueryBus for reads)
+- Return DTOs from handlers, not raw entities
+- Use proper exception handling patterns
+- Follow established testing patterns
+
+### 3. **Architecture Compliance**
+Claude should ensure all generated code follows:
+- **API Layer**: Controllers use proper bus types, convert entities to DTOs
+- **Domain Layer**: Handlers follow single responsibility, use dependency injection
+- **Data Layer**: Entities use Doctrine attributes, repositories extend AbstractRepository
+- **DTO Layer**: Readonly classes with fromEntity() factory methods
+
+### 4. **Quality Standards**
+Claude should enforce:
+- Proper type hints and PHPDoc documentation
+- Consistent code formatting and style
+- Security best practices (no exposed secrets/keys)
+- Defensive programming patterns
+
+**Quality Tool Usage:**
+- **ALWAYS** use `make phpstan` for static analysis (never run PHPStan directly)
+- **ALWAYS** use `make cs` to check code style (never run code sniffer directly)
+- **ALWAYS** use `make csf` to fix code style violations
+- **ALWAYS** use `make test` to run the complete test suite
+- **EXCEPTION**: Direct `vendor/bin/phpunit <file>` is acceptable ONLY when testing a single specific file
+
+    ### 5. **Project Context**
+    - **PHP 8.x** with strict types
+    - **Doctrine ORM** for data persistence
+    - **Symfony Messenger** for CQRS implementation
+    - **FrameX** for API responses
+    - **Nette Schema** for request validation
+    - **Carbon** for date/time handling
+    - **UUID v7** for primary keys
+
+    ## Example Usage
+    When asked to create a new API endpoint for "User" entity, Claude should:
+    1. Read `api.mdc`, `bus.mdc`, `doctrine.mdc`, `dto.mdc` rules
+    2. Generate controller, request, response classes following patterns
+    3. Create command/handler following CQRS patterns
+    4. Ensure DTO layer is properly implemented
+    5. Follow established naming conventions (e.g., CreateUserController, CreateUserCommand, UserDto)
+
+    ## Maintenance
+    - Update this file when new cursor rules are added
+    - Ensure all team members are aware of architectural changes
+    - Keep examples in `.cursor/code/` synchronized with current patterns
+
+    This configuration ensures Claude generates code that is consistent with the project's established architectural patterns and maintains high code quality standards.
