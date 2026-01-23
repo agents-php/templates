@@ -78,10 +78,10 @@ composer agents:templates --template agents/templates/templates/fx
 
 ## Templates
 
-| Template | Command | Description |
-|----------|---------|-------------|
-| `demo` | `composer templates -t agents/templates/demo` | Minimal example with AGENTS.md for PHP projects |
-| `fx` | `composer templates -t agents/templates/fx` | Full AgentsPHP stack: Claude/Cursor configs, CQRS patterns, API templates |
+| Template                | Description                                   |
+|-------------------------|-----------------------------------------------|
+| `agents/templates/demo` | Minimal example with AGENTS.md for PHP projects |
+| `agents/templates/fx`   | Full AgentsPHP stack: Claude/Cursor configs, CQRS patterns, API templates |
 
 ### Custom Template
 
